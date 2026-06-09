@@ -7,16 +7,9 @@ import {
   Tooltip,
   ResponsiveContainer,
 } from "recharts";
-
-const data = [
-  { d: "Mon", checkins: 320, classes: 180 },
-  { d: "Tue", checkins: 410, classes: 220 },
-  { d: "Wed", checkins: 380, classes: 260 },
-  { d: "Thu", checkins: 520, classes: 310 },
-  { d: "Fri", checkins: 610, classes: 360 },
-  { d: "Sat", checkins: 720, classes: 420 },
-  { d: "Sun", checkins: 486, classes: 300 },
-];
+import { useSupabaseQuery } from "@/hooks/useSupabaseQuery";
+import { fetchPerformanceData } from "@/lib/api/stats";
+import { Skeleton } from "@/components/ui/skeleton";
 
 function CustomTooltip({ active, payload, label }) {
   if (!active || !payload || !payload.length) return null;
@@ -40,6 +33,8 @@ function CustomTooltip({ active, payload, label }) {
 }
 
 export default function PerformanceChart() {
+  const { data, loading, error } = useSupabaseQuery(fetchPerformanceData);
+
   return (
     <div className="glass-card animate-fade-up p-6 xl:col-span-2">
       <div className="flex flex-wrap items-start justify-between gap-3">
@@ -76,48 +71,56 @@ export default function PerformanceChart() {
       </div>
 
       <div className="mt-6 h-72 w-full">
-        <ResponsiveContainer width="100%" height="100%">
-          <AreaChart data={data} margin={{ left: -20, right: 8, top: 8, bottom: 0 }}>
-            <defs>
-              <linearGradient id="gLime" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stopColor="#ccff00" stopOpacity={0.55} />
-                <stop offset="100%" stopColor="#ccff00" stopOpacity={0} />
-              </linearGradient>
-              <linearGradient id="gWhite" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stopColor="#ffffff" stopOpacity={0.18} />
-                <stop offset="100%" stopColor="#ffffff" stopOpacity={0} />
-              </linearGradient>
-            </defs>
-            <CartesianGrid stroke="rgba(255,255,255,0.05)" vertical={false} />
-            <XAxis
-              dataKey="d"
-              tickLine={false}
-              axisLine={false}
-              tick={{ fill: "rgba(255,255,255,0.5)", fontSize: 11 }}
-            />
-            <YAxis
-              tickLine={false}
-              axisLine={false}
-              tick={{ fill: "rgba(255,255,255,0.4)", fontSize: 11 }}
-              width={40}
-            />
-            <Tooltip content={<CustomTooltip />} cursor={{ stroke: "#ccff00", strokeOpacity: 0.2 }} />
-            <Area
-              type="monotone"
-              dataKey="classes"
-              stroke="rgba(255,255,255,0.6)"
-              strokeWidth={1.5}
-              fill="url(#gWhite)"
-            />
-            <Area
-              type="monotone"
-              dataKey="checkins"
-              stroke="#ccff00"
-              strokeWidth={2.25}
-              fill="url(#gLime)"
-            />
-          </AreaChart>
-        </ResponsiveContainer>
+        {loading ? (
+          <Skeleton className="w-full h-full rounded-xl bg-white/5" />
+        ) : error || !data ? (
+          <div className="flex h-full items-center justify-center text-sm text-destructive">
+            Failed to load performance data
+          </div>
+        ) : (
+          <ResponsiveContainer width="100%" height="100%">
+            <AreaChart data={data} margin={{ left: -20, right: 8, top: 8, bottom: 0 }}>
+              <defs>
+                <linearGradient id="gLime" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stopColor="#ccff00" stopOpacity={0.55} />
+                  <stop offset="100%" stopColor="#ccff00" stopOpacity={0} />
+                </linearGradient>
+                <linearGradient id="gWhite" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stopColor="#ffffff" stopOpacity={0.18} />
+                  <stop offset="100%" stopColor="#ffffff" stopOpacity={0} />
+                </linearGradient>
+              </defs>
+              <CartesianGrid stroke="rgba(255,255,255,0.05)" vertical={false} />
+              <XAxis
+                dataKey="day_label"
+                tickLine={false}
+                axisLine={false}
+                tick={{ fill: "rgba(255,255,255,0.5)", fontSize: 11 }}
+              />
+              <YAxis
+                tickLine={false}
+                axisLine={false}
+                tick={{ fill: "rgba(255,255,255,0.4)", fontSize: 11 }}
+                width={40}
+              />
+              <Tooltip content={<CustomTooltip />} cursor={{ stroke: "#ccff00", strokeOpacity: 0.2 }} />
+              <Area
+                type="monotone"
+                dataKey="classes"
+                stroke="rgba(255,255,255,0.6)"
+                strokeWidth={1.5}
+                fill="url(#gWhite)"
+              />
+              <Area
+                type="monotone"
+                dataKey="checkins"
+                stroke="#ccff00"
+                strokeWidth={2.25}
+                fill="url(#gLime)"
+              />
+            </AreaChart>
+          </ResponsiveContainer>
+        )}
       </div>
     </div>
   );

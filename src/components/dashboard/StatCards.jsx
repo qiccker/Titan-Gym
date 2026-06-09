@@ -1,50 +1,49 @@
 import { Users, TrendingUp, Activity, DollarSign, ArrowUpRight, ArrowDownRight } from "lucide-react";
+import { useSupabaseQuery } from "@/hooks/useSupabaseQuery";
+import { fetchDashboardStats } from "@/lib/api/stats";
+import { Skeleton } from "@/components/ui/skeleton";
 
-const stats = [
-  {
-    label: "Active Members",
-    value: "2,847",
-    delta: "+12.4%",
-    up: true,
-    icon: Users,
-    sub: "vs last month",
-    accent: true,
-  },
-  {
-    label: "Check-ins Today",
-    value: "486",
-    delta: "+8.1%",
-    up: true,
-    icon: Activity,
-    sub: "Peak at 18:30",
-  },
-  {
-    label: "Monthly Revenue",
-    value: "$84.2K",
-    delta: "+3.6%",
-    up: true,
-    icon: DollarSign,
-    sub: "MRR growth",
-  },
-  {
-    label: "Retention Rate",
-    value: "92.8%",
-    delta: "-0.4%",
-    up: false,
-    icon: TrendingUp,
-    sub: "90-day window",
-  },
-];
+const iconMap = {
+  Users,
+  Activity,
+  DollarSign,
+  TrendingUp,
+};
 
 export default function StatCards() {
+  const { data: stats, loading, error } = useSupabaseQuery(fetchDashboardStats);
+
+  if (loading) {
+    return (
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
+        {[1, 2, 3, 4].map((i) => (
+          <div key={i} className="glass-card p-5">
+            <Skeleton className="h-10 w-10 rounded-xl mb-5 bg-white/5" />
+            <Skeleton className="h-4 w-24 mb-2 bg-white/5" />
+            <Skeleton className="h-8 w-32 mb-2 bg-white/5" />
+            <Skeleton className="h-3 w-20 bg-white/5" />
+          </div>
+        ))}
+      </div>
+    );
+  }
+
+  if (error || !stats) {
+    return (
+      <div className="glass-card p-5 text-sm text-destructive">
+        Error loading stats. Check Supabase connection.
+      </div>
+    );
+  }
+
   return (
     <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
       {stats.map((s, i) => {
-        const Icon = s.icon;
-        const Trend = s.up ? ArrowUpRight : ArrowDownRight;
+        const Icon = iconMap[s.icon_name] || Activity;
+        const Trend = s.delta_up ? ArrowUpRight : ArrowDownRight;
         return (
           <div
-            key={s.label}
+            key={s.metric_key}
             className="glass-card glass-card-hover animate-fade-up p-5"
             style={{ animationDelay: `${i * 60}ms` }}
           >
@@ -60,7 +59,7 @@ export default function StatCards() {
               </div>
               <span
                 className={`inline-flex items-center gap-1 rounded-full border px-2 py-1 text-[11px] font-semibold ${
-                  s.up
+                  s.delta_up
                     ? "border-primary/30 bg-primary/10 text-accent"
                     : "border-destructive/30 bg-destructive/10 text-destructive"
                 }`}
@@ -77,7 +76,7 @@ export default function StatCards() {
               <div className="mt-1.5 font-display text-3xl font-semibold tracking-tight">
                 {s.value}
               </div>
-              <div className="mt-1 text-xs text-muted-foreground">{s.sub}</div>
+              <div className="mt-1 text-xs text-muted-foreground">{s.sub_label}</div>
             </div>
           </div>
         );
