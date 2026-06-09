@@ -1,12 +1,14 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { Shield, Mail, Lock, Loader2, ArrowRight } from "lucide-react";
+import { Shield, Mail, Lock, Loader2, ArrowRight, User, Settings as SettingsIcon } from "lucide-react";
 import { supabase } from "@/lib/supabase";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
+import { useAuth } from "@/contexts/AuthContext";
 
 export default function Login() {
   const navigate = useNavigate();
+  const { mockLogin } = useAuth();
   const [isLogin, setIsLogin] = useState(true);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
@@ -61,7 +63,7 @@ export default function Login() {
           </div>
           <h1 className="font-display text-3xl font-bold tracking-tight">TITAN GMS</h1>
           <p className="mt-2 text-sm text-muted-foreground">
-            {isLogin ? "Sign in to access your dashboard" : "Create a new administrator account"}
+            {isLogin ? "Sign in to access your dashboard" : "Create a new account"}
           </p>
         </div>
 
@@ -75,7 +77,7 @@ export default function Login() {
               <Input
                 type="email"
                 required
-                placeholder="operator@titan.com"
+                placeholder="user@titan.com"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 className="h-11 border-white/10 bg-white/[0.02] pl-10 text-base placeholder:text-muted-foreground/50 hover:bg-white/[0.04] focus:border-primary/50 focus:bg-white/[0.05]"
@@ -121,14 +123,14 @@ export default function Login() {
               <Loader2 className="h-5 w-5 animate-spin" />
             ) : (
               <>
-                {isLogin ? "Access Dashboard" : "Create Account"}
+                {isLogin ? "Sign In" : "Create Account"}
                 <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
               </>
             )}
           </Button>
         </form>
 
-        <div className="mt-8 text-center text-sm text-muted-foreground">
+        <div className="mt-6 text-center text-sm text-muted-foreground">
           {isLogin ? "Don't have an account?" : "Already have an account?"}{" "}
           <button
             onClick={() => {
@@ -141,6 +143,20 @@ export default function Login() {
             {isLogin ? "Create one" : "Sign in"}
           </button>
         </div>
+
+        {/* Quick Test Roles */}
+        <div className="mt-8 pt-6 border-t border-white/10">
+          <p className="text-xs font-medium text-muted-foreground uppercase tracking-wider text-center mb-4">Quick Testing Access</p>
+          <div className="grid grid-cols-2 gap-3">
+            <Button variant="outline" className="border-white/10 hover:bg-white/5 hover:text-primary" onClick={() => mockLogin('customer')}>
+              <User className="mr-2 h-4 w-4" /> Customer
+            </Button>
+            <Button variant="outline" className="border-white/10 hover:bg-white/5 hover:text-primary" onClick={() => mockLogin('admin')}>
+              <SettingsIcon className="mr-2 h-4 w-4" /> Admin
+            </Button>
+          </div>
+        </div>
+
       </div>
     </div>
   );
