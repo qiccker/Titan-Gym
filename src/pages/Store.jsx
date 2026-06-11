@@ -7,8 +7,8 @@ import { storeApi } from "@/lib/api/store";
 import { toast } from "sonner";
 
 export default function Store() {
-  const { user } = useAuth();
-  const isCustomer = user?.user_metadata?.role === 'customer';
+  const { user, userRole } = useAuth();
+  const isCustomer = userRole === 'customer';
   
   const [supplements, setSupplements] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -87,7 +87,7 @@ export default function Store() {
                 <p className="mt-1 text-sm text-muted-foreground line-clamp-2 min-h-[40px]">{item.description}</p>
                 
                 <div className="mt-4 flex items-center justify-between">
-                  <span className="text-xl font-extrabold text-white">${item.price}</span>
+                  <span className="text-xl font-extrabold text-white">₹{item.price}</span>
                   <span className={`text-xs font-medium ${item.stock > 0 ? 'text-emerald-400' : 'text-destructive'}`}>
                     {item.stock > 0 ? 'In Stock' : 'Out of Stock'}
                   </span>
@@ -150,7 +150,7 @@ export default function Store() {
                     </div>
                   </td>
                   <td className="px-6 py-4 text-muted-foreground">{item.category}</td>
-                  <td className="px-6 py-4 font-medium text-white">${item.price}</td>
+                  <td className="px-6 py-4 font-medium text-white">₹{item.price}</td>
                   <td className="px-6 py-4">
                     <div className="flex items-center gap-2">
                       <div className={`h-2 w-2 rounded-full ${item.stock > 10 ? 'bg-emerald-500' : item.stock > 0 ? 'bg-amber-500' : 'bg-destructive'}`} />

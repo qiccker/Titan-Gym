@@ -55,16 +55,16 @@ INSERT INTO equipment (name, category, status, last_service_date) VALUES
   ('Eleiko Power Rack', 'Strength', 'operational', '2026-04-01'),
   ('Rogue GHD', 'Strength', 'maintenance', '2026-06-01'),
   ('Treadmill Alpha', 'Cardio', 'out_of_service', '2026-06-05'),
-  ('Dumbbell Set (5-100 lbs)', 'Free Weights', 'operational', '2026-03-12'),
+  ('Dumbbell Set (5-50 kg)', 'Free Weights', 'operational', '2026-03-12'),
   ('Kettlebell Set', 'Free Weights', 'operational', '2026-03-12'),
   ('Cable Crossover', 'Machines', 'maintenance', '2026-06-08');
 
 INSERT INTO billing (member_id, member_name, amount, due_date, status) VALUES
-  ('TM-2148', 'Marcus Vale', 199.00, '2026-06-01', 'paid'),
-  ('TM-1097', 'Iris Tanaka', 199.00, '2026-06-01', 'paid'),
-  ('TM-3382', 'Damon Ortiz', 149.00, '2026-06-05', 'paid'),
-  ('TM-1455', 'Sarah Park', 199.00, '2026-06-15', 'pending'),
-  ('TM-0001', 'Alex Stone', 199.00, '2026-06-01', 'paid'),
-  ('TM-2290', 'Jordan Lee', 149.00, '2026-05-28', 'overdue'),
-  ('TM-3001', 'Mia Chen', 99.00, '2026-06-10', 'pending'),
-  ('TM-4120', 'Ryan Torres', 0.00, '2026-06-30', 'paid');
+  ('TM-1001', 'Arjun Sharma', 4999.00, '2026-06-01', 'paid'),
+  ('TM-1002', 'Priya Patel', 4999.00, '2026-06-01', 'paid'),
+  ('TM-1003', 'Rahul Verma', 2999.00, '2026-06-05', 'paid'),
+  ('TM-1004', 'Sneha Gupta', 2999.00, '2026-06-15', 'pending'),
+  ('TM-1005', 'Vikram Singh', 4999.00, '2026-06-01', 'paid'),
+  ('TM-1006', 'Anjali Reddy', 1499.00, '2026-05-28', 'overdue'),
+  ('TM-1007', 'Deepak Kumar', 1499.00, '2026-06-10', 'pending'),
+  ('TM-1008', 'Kavita Nair', 499.00, '2026-06-30', 'paid');

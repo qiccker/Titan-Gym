@@ -13,8 +13,9 @@ export default function Membership() {
       id: "1-month",
       name: "Monthly Flex",
       duration: "1 Month",
-      price: 50,
-      originalPrice: 50,
+      price: "2,999",
+      originalPrice: "2,999",
+      priceNum: 2999,
       discount: "0%",
       icon: Zap,
       features: ["Full gym access", "Locker room access", "1 Personal training session"],
@@ -24,9 +25,10 @@ export default function Membership() {
       id: "3-month",
       name: "Quarterly Commitment",
       duration: "3 Months",
-      price: 135,
-      originalPrice: 150,
-      discount: "10%",
+      price: "7,999",
+      originalPrice: "8,997",
+      priceNum: 7999,
+      discount: "11%",
       icon: Shield,
       features: ["Full gym access", "Locker room access", "3 Personal training sessions", "Guest passes (1/mo)"],
       popular: false,
@@ -35,9 +37,10 @@ export default function Membership() {
       id: "6-month",
       name: "Half-Year Pro",
       duration: "6 Months",
-      price: 255,
-      originalPrice: 300,
-      discount: "15%",
+      price: "14,999",
+      originalPrice: "17,994",
+      priceNum: 14999,
+      discount: "17%",
       icon: Star,
       features: ["Full gym access", "All classes included", "6 Personal training sessions", "Guest passes (2/mo)"],
       popular: true,
@@ -46,9 +49,10 @@ export default function Membership() {
       id: "12-month",
       name: "Annual Titan",
       duration: "12 Months",
-      price: 480,
-      originalPrice: 600,
-      discount: "20%",
+      price: "24,999",
+      originalPrice: "35,988",
+      priceNum: 24999,
+      discount: "30%",
       icon: Sparkles,
       features: ["Full gym access", "All classes included", "Unlimited guest passes", "Free supplements package (monthly)"],
       popular: false,
@@ -64,7 +68,7 @@ export default function Membership() {
       setLoading(false);
       setActivePlan(null);
       toast.success(`Successfully subscribed to ${plan.name}!`, {
-        description: `Your card has been charged $${plan.price}.`,
+        description: `Your card has been charged ₹${plan.price}.`,
       });
     }, 1500);
   };
@@ -95,9 +99,9 @@ export default function Membership() {
               <p className="text-sm text-muted-foreground mb-4">{plan.duration}</p>
               
               <div className="mb-6 flex items-baseline gap-2">
-                <span className="text-4xl font-extrabold tracking-tight">${plan.price}</span>
+                <span className="text-4xl font-extrabold tracking-tight">₹{plan.price}</span>
                 {plan.discount !== "0%" && (
-                  <span className="text-sm text-muted-foreground line-through">${plan.originalPrice}</span>
+                  <span className="text-sm text-muted-foreground line-through">₹{plan.originalPrice}</span>
                 )}
               </div>
               

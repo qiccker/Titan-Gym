@@ -7,8 +7,8 @@ import ClassSchedule from "./ClassSchedule";
 import { useAuth } from "@/contexts/AuthContext";
 
 export default function Dashboard() {
-  const { user } = useAuth();
-  const isCustomer = user?.user_metadata?.role === 'customer';
+  const { user, userRole } = useAuth();
+  const isCustomer = userRole === 'customer';
 
   if (isCustomer) {
     return (

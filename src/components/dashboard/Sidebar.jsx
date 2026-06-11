@@ -60,9 +60,8 @@ function NavItem({ icon: Icon, label, to, onClick }) {
 }
 
 export default function Sidebar() {
-  const { user, signOut } = useAuth();
-  // We assume admin by default, unless explicitly set to customer
-  const isCustomer = user?.user_metadata?.role === 'customer';
+  const { user, userRole, signOut } = useAuth();
+  const isCustomer = userRole === 'customer';
 
   const primaryNav = [
     { icon: LayoutDashboard, label: "Overview", to: "/" },

@@ -23,9 +23,9 @@ const MOCK_NOTIFICATIONS = [
 ];
 
 export default function Topbar({ title, subtitle, badge }) {
-  const { user, signOut } = useAuth();
+  const { user, userRole, signOut } = useAuth();
   const navigate = useNavigate();
-  const isCustomer = user?.user_metadata?.role === 'customer';
+  const isCustomer = userRole === 'customer';
   const isAdmin = !isCustomer;
 
   // --- Search ---

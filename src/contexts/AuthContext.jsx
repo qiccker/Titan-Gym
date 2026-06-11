@@ -5,11 +5,12 @@ const AuthContext = createContext({});
 
 export const AuthProvider = ({ children }) => {
   const [user, setUser] = useState(null);
+  const [userRole, setUserRole] = useState(null);
   const [session, setSession] = useState(null);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    const handleSession = (session) => {
+    const handleSession = async (session) => {
       const spoofedRole = localStorage.getItem('titan_bypass_role');
       if (!session && spoofedRole) {
         // Bypass auth with dummy session based on selected role
@@ -20,14 +21,31 @@ export const AuthProvider = ({ children }) => {
         };
         setSession({ user: dummyUser });
         setUser(dummyUser);
+        setUserRole(spoofedRole);
+        setLoading(false);
       } else if (session) {
         setSession(session);
         setUser(session.user);
+        
+        // Fetch role from user_roles table
+        const { data, error } = await supabase
+          .from('user_roles')
+          .select('role')
+          .eq('id', session.user.id)
+          .single();
+          
+        if (data && !error) {
+          setUserRole(data.role);
+        } else {
+          setUserRole('customer'); // Default fallback if no role is found
+        }
+        setLoading(false);
       } else {
         setSession(null);
         setUser(null);
+        setUserRole(null);
+        setLoading(false);
       }
-      setLoading(false);
     };
 
     // Check active session
@@ -55,6 +73,7 @@ export const AuthProvider = ({ children }) => {
   const value = {
     session,
     user,
+    userRole,
     loading,
     mockLogin,
     signOut,

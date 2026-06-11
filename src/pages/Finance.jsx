@@ -90,7 +90,7 @@ export default function Finance() {
                   </div>
                 </div>
                 <div className="grid gap-2">
-                  <label htmlFor="amount" className="text-sm font-medium">Amount ($)</label>
+                  <label htmlFor="amount" className="text-sm font-medium">Amount (₹)</label>
                   <Input id="amount" type="number" step="0.01" min="0" required value={formData.amount} onChange={(e) => setFormData({...formData, amount: e.target.value})} />
                 </div>
                 <div className="grid grid-cols-2 gap-4">
@@ -165,8 +165,8 @@ export default function Finance() {
                       </TableCell>
                       <TableCell>
                         <div className="flex items-center font-medium">
-                          <DollarSign className="h-3.5 w-3.5 text-muted-foreground mr-0.5" />
-                          {record.amount}
+                          <span className="text-muted-foreground mr-0.5">₹</span>
+                          {record.amount.toLocaleString('en-IN')}
                         </div>
                       </TableCell>
                       <TableCell className={isOverdue ? "text-destructive font-medium" : "text-muted-foreground"}>

@@ -5,7 +5,7 @@ let supplements = [
     id: "1",
     name: "Whey Protein Isolate",
     category: "Protein",
-    price: 49.99,
+    price: 2499,
     stock: 45,
     description: "Premium whey isolate for muscle recovery.",
     image: "https://images.unsplash.com/photo-1593095948071-474c5cc2989d?auto=format&fit=crop&q=80&w=400&h=400"
@@ -14,7 +14,7 @@ let supplements = [
     id: "2",
     name: "Pre-Workout Explosive",
     category: "Energy",
-    price: 34.99,
+    price: 1799,
     stock: 12,
     description: "High-energy pre-workout powder for intense sessions.",
     image: "https://images.unsplash.com/photo-1550583724-b2692b85b150?auto=format&fit=crop&q=80&w=400&h=400"
@@ -23,7 +23,7 @@ let supplements = [
     id: "3",
     name: "Creatine Monohydrate",
     category: "Strength",
-    price: 24.99,
+    price: 999,
     stock: 0,
     description: "Pure creatine monohydrate for strength and power.",
     image: "https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?auto=format&fit=crop&q=80&w=400&h=400"
@@ -32,7 +32,7 @@ let supplements = [
     id: "4",
     name: "BCAA Amino Acids",
     category: "Recovery",
-    price: 29.99,
+    price: 1299,
     stock: 85,
     description: "Essential amino acids to support recovery.",
     image: "https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&q=80&w=400&h=400"

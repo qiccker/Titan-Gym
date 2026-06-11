@@ -7,7 +7,7 @@
 INSERT INTO dashboard_stats (metric_key, label, value, delta, delta_up, sub_label, icon_name, accent) VALUES
   ('active_members',  'Active Members',   '2,847',  '+12.4%', true,  'vs last month', 'Users',      true),
   ('checkins_today',  'Check-ins Today',  '486',    '+8.1%',  true,  'Peak at 18:30', 'Activity',   false),
-  ('monthly_revenue', 'Monthly Revenue',  '$84.2K', '+3.6%',  true,  'MRR growth',    'DollarSign', false),
+  ('monthly_revenue', 'Monthly Revenue',  '₹6.84L', '+3.6%',  true,  'MRR growth',    'DollarSign', false),
   ('retention_rate',  'Retention Rate',   '92.8%',  '-0.4%',  false, '90-day window', 'TrendingUp', false);
 
 -- Performance Data (weekly)
@@ -20,27 +20,31 @@ INSERT INTO performance_data (day_label, checkins, classes) VALUES
   ('Sat', 720, 420),
   ('Sun', 486, 300);
 
--- Members (sample data matching current dashboard)
+-- Members (sample data with Indian names)
 INSERT INTO titan_members (name, email, member_id, membership_tier, status) VALUES
-  ('Marcus Vale',    'marcus.vale@example.com',    'TM-2148', 'elite',       'active'),
-  ('Iris Tanaka',    'iris.tanaka@example.com',    'TM-1097', 'elite',       'active'),
-  ('Damon Ortiz',    'damon.ortiz@example.com',    'TM-3382', 'performance', 'active'),
-  ('Sarah Park',     'sarah.park@example.com',     'TM-1455', 'elite',       'active'),
-  ('Alex Stone',     'alex.stone@example.com',     'TM-0001', 'elite',       'active'),
-  ('Jordan Lee',     'jordan.lee@example.com',     'TM-2290', 'performance', 'active'),
-  ('Mia Chen',       'mia.chen@example.com',       'TM-3001', 'essential',   'active'),
-  ('Ryan Torres',    'ryan.torres@example.com',    'TM-4120', 'trial',       'active'),
-  ('Luna Martinez',  'luna.martinez@example.com',  'TM-1788', 'elite',       'active'),
-  ('Kai Williams',   'kai.williams@example.com',   'TM-2567', 'performance', 'active'),
-  ('Ava Johnson',    'ava.johnson@example.com',    'TM-3199', 'essential',   'active'),
-  ('Noah Brown',     'noah.brown@example.com',     'TM-4501', 'trial',       'active');
+  ('Arjun Sharma',    'arjun.sharma@gmail.com',    'TM-1001', 'elite',       'active'),
+  ('Priya Patel',     'priya.patel@gmail.com',     'TM-1002', 'elite',       'active'),
+  ('Rahul Verma',     'rahul.verma@gmail.com',     'TM-1003', 'performance', 'active'),
+  ('Sneha Gupta',     'sneha.gupta@gmail.com',     'TM-1004', 'performance', 'active'),
+  ('Vikram Singh',    'vikram.singh@gmail.com',     'TM-1005', 'elite',       'active'),
+  ('Anjali Reddy',    'anjali.reddy@gmail.com',    'TM-1006', 'essential',   'active'),
+  ('Deepak Kumar',    'deepak.kumar@gmail.com',    'TM-1007', 'essential',   'active'),
+  ('Kavita Nair',     'kavita.nair@gmail.com',     'TM-1008', 'trial',       'active'),
+  ('Ravi Joshi',      'ravi.joshi@gmail.com',      'TM-1009', 'performance', 'active'),
+  ('Meera Iyer',      'meera.iyer@gmail.com',      'TM-1010', 'elite',       'active'),
+  ('Suresh Menon',    'suresh.menon@gmail.com',    'TM-1011', 'essential',   'inactive'),
+  ('Pooja Deshmukh',  'pooja.deshmukh@gmail.com',  'TM-1012', 'trial',       'active');
 
--- Classes (tonight's schedule)
+-- Classes (today's schedule)
 INSERT INTO classes (name, coach_name, time, capacity, booked, is_hot) VALUES
-  ('HYROX Conditioning',  'M. Vale',   '18:00', 18, 17, true),
-  ('Olympic Lifting',     'S. Park',   '19:00', 12, 9,  false),
-  ('Mobility & Recovery', 'I. Tanaka', '20:00', 20, 14, false),
-  ('Combat Cardio',       'D. Ortiz',  '20:30', 16, 16, true);
+  ('HYROX Conditioning',  'R. Sharma',  '06:00', 20, 18, true),
+  ('Power Yoga',          'A. Nair',    '07:00', 25, 22, true),
+  ('Olympic Lifting',     'V. Singh',   '08:30', 12, 9,  false),
+  ('CrossFit WOD',        'D. Kumar',   '10:00', 18, 15, false),
+  ('Zumba Fitness',       'P. Patel',   '17:00', 30, 28, true),
+  ('Combat Cardio',       'R. Verma',   '18:30', 16, 16, true),
+  ('Mobility & Recovery', 'S. Gupta',   '19:30', 20, 12, false),
+  ('Strength Training',   'M. Iyer',    '20:30', 15, 10, false);
 
 -- Facility Gates
 INSERT INTO facility_gates (gate_id, zone, status, load_percent) VALUES
@@ -51,7 +55,22 @@ INSERT INTO facility_gates (gate_id, zone, status, load_percent) VALUES
 
 -- Recent Access Scans
 INSERT INTO access_scans (member_name, member_code, scan_time, zone, is_valid) VALUES
-  ('Marcus Vale',   'TM-2148', '19:42', 'Powerlifting', true),
-  ('Iris Tanaka',   'TM-1097', '19:39', 'Main',         true),
-  ('Unknown badge', '—',       '19:37', 'Pool',         false),
-  ('Damon Ortiz',   'TM-3382', '19:31', 'Main',         true);
+  ('Arjun Sharma',   'TM-1001', '19:42', 'Powerlifting', true),
+  ('Priya Patel',    'TM-1002', '19:39', 'Main',         true),
+  ('Unknown badge',  '—',       '19:37', 'Pool',         false),
+  ('Rahul Verma',    'TM-1003', '19:31', 'Main',         true);
+
+-- Billing / Finance (requires update_schema.sql to be run first)
+INSERT INTO billing (member_id, member_name, amount, due_date, status) VALUES
+  ('TM-1001', 'Arjun Sharma',   4999.00, '2026-06-01', 'paid'),
+  ('TM-1002', 'Priya Patel',    4999.00, '2026-06-01', 'paid'),
+  ('TM-1003', 'Rahul Verma',    2999.00, '2026-06-05', 'paid'),
+  ('TM-1004', 'Sneha Gupta',    2999.00, '2026-06-15', 'pending'),
+  ('TM-1005', 'Vikram Singh',   4999.00, '2026-06-01', 'paid'),
+  ('TM-1006', 'Anjali Reddy',   1499.00, '2026-05-28', 'overdue'),
+  ('TM-1007', 'Deepak Kumar',   1499.00, '2026-06-10', 'pending'),
+  ('TM-1008', 'Kavita Nair',     499.00, '2026-06-30', 'paid'),
+  ('TM-1009', 'Ravi Joshi',     2999.00, '2026-06-01', 'paid'),
+  ('TM-1010', 'Meera Iyer',     4999.00, '2026-06-15', 'pending'),
+  ('TM-1011', 'Suresh Menon',   1499.00, '2026-05-20', 'overdue'),
+  ('TM-1012', 'Pooja Deshmukh',  499.00, '2026-06-25', 'pending');

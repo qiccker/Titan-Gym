@@ -18,8 +18,8 @@ import { Input } from "@/components/ui/input";
 import { useAuth } from "@/contexts/AuthContext";
 
 export default function Classes() {
-  const { user } = useAuth();
-  const isCustomer = user?.user_metadata?.role === 'customer';
+  const { user, userRole } = useAuth();
+  const isCustomer = userRole === 'customer';
   
   const { data: classes, loading, error, refetch } = useSupabaseQuery(fetchTodayClasses);
 

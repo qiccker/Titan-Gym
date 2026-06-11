@@ -7,8 +7,8 @@ import { toast } from "sonner";
 import { useAuth } from "@/contexts/AuthContext";
 
 export default function Settings() {
-  const { user } = useAuth();
-  const isCustomer = user?.user_metadata?.role === 'customer';
+  const { user, userRole } = useAuth();
+  const isCustomer = userRole === 'customer';
   const [activeTab, setActiveTab] = useState("profile");
   const [isSaving, setIsSaving] = useState(false);
 

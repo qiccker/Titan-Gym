@@ -8,7 +8,7 @@ import { useAuth } from "@/contexts/AuthContext";
 
 export default function Login() {
   const navigate = useNavigate();
-  const { mockLogin } = useAuth();
+  const { } = useAuth();
   const [isLogin, setIsLogin] = useState(true);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
@@ -144,18 +144,7 @@ export default function Login() {
           </button>
         </div>
 
-        {/* Quick Test Roles */}
-        <div className="mt-8 pt-6 border-t border-white/10">
-          <p className="text-xs font-medium text-muted-foreground uppercase tracking-wider text-center mb-4">Quick Testing Access</p>
-          <div className="grid grid-cols-2 gap-3">
-            <Button variant="outline" className="border-white/10 hover:bg-white/5 hover:text-primary" onClick={() => mockLogin('customer')}>
-              <User className="mr-2 h-4 w-4" /> Customer
-            </Button>
-            <Button variant="outline" className="border-white/10 hover:bg-white/5 hover:text-primary" onClick={() => mockLogin('admin')}>
-              <SettingsIcon className="mr-2 h-4 w-4" /> Admin
-            </Button>
-          </div>
-        </div>
+
 
       </div>
     </div>
